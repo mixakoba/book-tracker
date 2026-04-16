@@ -1,0 +1,49 @@
+<%- include('partials/header') %>
+
+<h1>ჩემი წიგნების სია</h1>
+
+<form action="/add" method="POST">
+    <input type="text" name="title" placeholder="სათაური" required>
+    <input type="text" name="author" placeholder="ავტორი" required>
+
+    <select name="status">
+        <option value="წასაკითხი">წასაკითხი</option>
+        <option value="წაკითხული">წაკითხული</option>
+    </select>
+
+    <button type="submit">დამატება</button>
+</form>
+
+<hr>
+
+<% if (books.length === 0) { %>
+    <p>📭 თქვენი ბიბლიოთეკა ცარიელია</p>
+<% } else { %>
+
+    <table>
+        <tr>
+            <th>სათაური</th>
+            <th>ავტორი</th>
+            <th>სტატუსი</th>
+            <th>ქმედება</th>
+        </tr>
+
+        <% books.forEach(book => { %>
+            <tr>
+                <td><%= book.title %></td>
+                <td><%= book.author %></td>
+                <td><%= book.status %></td>
+                <td>
+                    <form action="/delete" method="POST">
+                        <input type="hidden" name="id" value="<%= book.id %>">
+                        <button type="submit">წაშლა</button>
+                    </form>
+                </td>
+            </tr>
+        <% }) %>
+
+    </table>
+
+<% } %>
+
+<%- include('partials/footer') %>
